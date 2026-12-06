@@ -1,0 +1,35 @@
+/* shell.css: settings screen, word picker and header buttons shared by all four What's this? apps. Requires tokens.css + base.css. */
+.screen { padding: 20px; gap: 12px; }
+.header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.icon-btn.armed { background: var(--coral-100); color: var(--coral-900); }
+
+/* header buttons on the play screens */
+.header-btn { height: 40px; padding: 0 20px; border-radius: var(--r-md); background: var(--surface-panel); color: var(--text-secondary); font-size: 16px; line-height: 24px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; flex-shrink: 0; }
+.header-btn--accent { background: var(--accent); color: var(--text-primary); }
+.header-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* settings: one panel, scrolls only if the screen is very short */
+.setup-body { flex: 1; display: flex; min-height: 0; overflow: hidden; }
+.setup-panel { flex: 1; min-width: 0; min-height: 0; background: var(--surface-card); border: 2px solid var(--stroke-default); border-radius: var(--r-lg); padding: 20px; display: flex; flex-direction: column; gap: 20px; }
+.panel-title { font-family: var(--font-display); font-size: 24px; font-weight: 700; }
+.settings-scroll { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 24px; scrollbar-width: thin; }
+.settings-block { display: flex; flex-direction: column; gap: 12px; }
+.setup-panel .launch-btn { height: 64px; border-radius: var(--r-md); font-family: var(--font-display); font-size: 32px; font-weight: 700; }
+
+/* word picker: one panel per category */
+.pool-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.pool-panel { min-width: 0; min-height: 0; background: var(--surface-card); border: 2px solid var(--stroke-default); border-radius: var(--r-lg); padding: 16px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; }
+.pool-panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-shrink: 0; }
+.pool-title { font-family: var(--font-display); font-size: 24px; line-height: 32px; font-weight: 700; color: var(--text-primary); }
+.pool-count { font-size: 16px; font-weight: 800; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.pool-panel-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.pool-panel-actions .btn { flex: 1; padding: 0 8px; }
+.pool-chips { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-content: start; scrollbar-width: thin; }
+.pool-chip { min-width: 0; height: 48px; padding: 0 10px; border-radius: var(--r-md); background: var(--surface-inset); border: 2px solid transparent; color: var(--text-muted); font-family: var(--font-card); font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-align: center; }
+.pool-chip.active { background: var(--accent-subtle); border-color: var(--accent); color: var(--text-primary); }
+.setup-panel .pool-grid { flex: none; }
+.setup-panel .pool-panel { background: var(--surface-inset); }
+.setup-panel .pool-chip { background: var(--surface-card); }
+.setup-panel .pool-chip.active { background: var(--accent-subtle); }
+.screen > .launch-btn { height: 64px; border-radius: var(--r-md); font-family: var(--font-display); font-size: 32px; font-weight: 700; }
+@media (max-aspect-ratio: 1/1) { .pool-grid { grid-template-columns: 1fr; } .pool-chips { overflow: visible; } }

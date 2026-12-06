@@ -1,0 +1,93 @@
+/* play.css: play screen for 3 Hints, Hot Seat and Zoom Out. Requires tokens.css + base.css + shell.css. */
+.play-main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 12px; --big: clamp(40px, 7.4vh, 72px); }
+[data-game="g3-u8-zoomout"] .play-main { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+
+/* left: the picture / question mark / zoomed picture */
+.stage { padding: clamp(12px, 2vw, 24px); align-items: center; justify-content: center; }
+.stage.tappable { cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+@media (hover: hover) { .stage.tappable:hover { border-color: var(--accent); } }
+.stage .pic, .zframe { width: 100%; height: 100%; }
+.pic { display: flex; align-items: center; justify-content: center; min-height: 0; min-width: 0; overflow: hidden; }
+.pic img { width: 100%; height: 100%; object-fit: contain; }
+.emoji { font-size: clamp(120px, 34vh, 340px); line-height: 1; }
+.qmark { font-family: var(--font-display); font-size: clamp(160px, 44vh, 400px); line-height: 1; font-weight: 600; color: var(--accent); }
+.zframe { overflow: hidden; border-radius: var(--r-md); }
+.zwrap { width: 100%; height: 100%; transform-origin: var(--ox, 50%) var(--oy, 50%); transition: transform 0.4s ease-out; }
+
+/* right: What's this? / hints / It's a ___ */
+.speech { padding: clamp(20px, 3vw, 40px); gap: 0; }
+h2.ask { margin: 0 0 clamp(14px, 3vh, 28px); font-family: var(--font-display); font-size: calc(var(--big) * var(--fit, 1)); line-height: 1.1; font-weight: 600; color: var(--accent-strong); flex-shrink: 0; }
+/* hint cards: a picture and the word (the picture is left out of the card if there isn't one yet) */
+.hint-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(4px, 1vh, 10px); width: 100%; height: 100%; min-width: 0; min-height: 0; padding: clamp(8px, 1.4vh, 14px);
+  background: var(--surface-card); border: 2px solid var(--stroke-default); border-radius: var(--r-lg); overflow: hidden; container-type: inline-size; }
+.hint-pic { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+.hint-pic img { width: 100%; height: 100%; object-fit: contain; }
+.hint-card.no-pic .hint-pic { display: none; }
+.hint-card.no-pic .hint-word { font-size: clamp(16px, calc(var(--k, 20) * 1cqw), 48px); white-space: nowrap; }
+.hint-word { max-width: 100%; font-family: var(--font-card); font-size: clamp(16px, 13cqw, 40px); line-height: 1.1; font-weight: 700; color: var(--text-primary); text-align: center; overflow-wrap: break-word; }   /* sized from the card width, so long words like vegetable fit */
+
+/* 3 Hints: three rows, tapped open one at a time. Closed = "Hint 1"; open = picture on the left, the word big on the right */
+.hints { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); gap: 12px; }
+.hint { min-width: 0; min-height: 0; height: 100%; display: flex; align-items: center; justify-content: center; gap: 0.3em;
+  background: var(--accent-subtle); border: 2px solid var(--accent); border-radius: var(--r-lg); color: var(--accent-strong); font-family: var(--font-display); font-size: clamp(32px, 6vh, 56px); font-weight: 600; line-height: 1;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s; }
+.hint .hint-n { font-weight: 700; }
+.hint.on { padding: 0; background: none; border: none; pointer-events: none; animation: pop 0.3s ease; }
+.hint.on .hint-card { flex-direction: row; justify-content: flex-start; gap: clamp(12px, 2vw, 24px); padding: clamp(6px, 1.2vh, 12px) clamp(12px, 1.6vw, 24px); border-color: var(--accent); border-width: 3px; }
+.hint.on .hint-card.no-pic { justify-content: center; }
+.hint.on .hint-pic { flex: 0 0 auto; width: auto; height: 100%; aspect-ratio: 1; }
+.hint.on .hint-card.no-pic .hint-word { text-align: center; }
+.hint.on .hint-word { text-align: left; font-size: clamp(32px, 6.4vh, 64px); }
+@media (hover: hover) { .hint:not(.on):hover { background: var(--surface-card); transform: translateY(-2px); } }
+.hint:not(.on):active { transform: scale(0.98); opacity: 1; }
+
+/* Hot Seat: all 6 hints in a 2 x 3 grid. Every card uses the same word size (set from the longest word), with the Japanese meaning underneath. */
+.hint-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 10px; container-type: inline-size; }
+.hint-grid .hint-card { gap: 2px; padding: 6px 10px; container-type: normal; border-width: 3px; }   /* cqw below is measured against the grid, so every card gets the same word size */
+.hint-grid .hint-card .hint-word { font-size: min(clamp(26px, 5.4vh, 48px), calc((50cqw - 40px) / var(--len, 6))); white-space: nowrap; }
+.hint-ja { max-width: 100%; font-family: var(--font-ui), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif; font-size: clamp(16px, 3vh, 26px); font-weight: 700; line-height: 1.15; color: var(--text-muted); text-align: center; }
+.hint-grid .hint-card:first-child { border-color: var(--accent); }   /* the category */
+
+.answer { flex-shrink: 0; display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 0.15em 0.3em; margin-top: clamp(20px, 4vh, 36px);
+  font-family: var(--font-display); font-size: calc(var(--big) * var(--fit, 1)); line-height: 1.2; font-weight: 600; color: var(--text-primary); }
+.end { display: inline-flex; align-items: center; gap: 0.2em; flex-shrink: 0; }   /* keeps the period glued to the box */
+.dot { line-height: 1.2; }
+
+/* The box is sized from the answer line. The longest word is hidden in the same grid cell, so every box is the same width and the size never hints at the word. */
+.slot { display: inline-grid; place-items: center; flex-shrink: 0; min-width: 3.4em; height: 1.5em; padding: 0 0.55em 0.1em; line-height: 1;
+  border: 3px dashed var(--coral-500); border-radius: var(--r-md); background: var(--coral-50);
+  font-family: var(--font-card); font-size: inherit; font-weight: 700; color: var(--coral-500); }
+.slot > span { grid-area: 1 / 1; }
+.slot .sw { visibility: hidden; }
+.slot .sz { visibility: hidden; height: 0; overflow: hidden; }   /* the longest word, so every box is the same width */
+.slot.on .sw { visibility: visible; }
+.slot.on .sq { visibility: hidden; }
+button.slot { cursor: pointer; transition: background 0.15s, border-color 0.15s, transform 0.15s; }
+@media (hover: hover) { button.slot:not(.on):hover { border-style: solid; background: var(--coral-100); transform: translateY(-2px); } }
+button.slot:not(.on):active { transform: scale(0.97); opacity: 1; }
+button.slot.on { pointer-events: none; }
+.slot.on { border-style: solid; border-color: var(--leaf-500); background: var(--leaf-50); color: var(--leaf-900); animation: pop 0.35s ease; }
+@keyframes pop { 0% { transform: scale(0.8); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+
+/* zoom buttons live at the bottom of the right panel (big targets for the iPad) */
+.zoom-controls { margin-top: auto; padding-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex-shrink: 0; }
+.zbtn { height: clamp(84px, 15vh, 128px); border-radius: var(--r-lg); background: var(--accent-subtle); border: 2px solid var(--accent); color: var(--accent-strong);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-family: var(--font-display); font-weight: 700; line-height: 1; }
+.zbtn b { font-size: clamp(36px, 7vh, 60px); font-weight: 700; }
+.zbtn span { font-family: var(--font-ui); font-size: clamp(14px, 2.2vh, 18px); font-weight: 800; }
+.zbtn:disabled { opacity: 0.35; }
+.zbtn.reset { grid-column: 1 / -1; height: clamp(52px, 8vh, 68px); flex-direction: row; gap: 10px; background: var(--surface-panel); border-color: var(--stroke-default); color: var(--text-secondary); }
+.zbtn.reset span { font-size: clamp(16px, 2.6vh, 20px); }
+.zbtn.reset .icon { width: 24px; height: 24px; }
+
+@media (max-aspect-ratio: 1/1) {
+  html, body { height: auto; min-height: var(--app-h, 100dvh); overflow: auto; }
+  .app-shell { height: auto; min-height: var(--app-h, 100dvh); overflow: visible; }
+  .play-main, [data-game="g3-u8-zoomout"] .play-main { grid-template-columns: 1fr; }
+  .stage { min-height: 46dvh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hint, button.slot, .stage.tappable { transition: none; }
+  .slot.on, .hint.on { animation: none; }
+  .zwrap { transition: none; }
+}

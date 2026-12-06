@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F7F2E9">
+  <title>3rd Grade - What’s this? (3 Hints)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lexend:wght@500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/tokens.css?v=1">
+  <link rel="stylesheet" href="./assets/css/base.css?v=1">
+  <link rel="stylesheet" href="./assets/css/shell.css?v=1">
+  <link rel="stylesheet" href="./assets/css/play.css?v=1">
+</head>
+<body data-game="g3-u8-hints">
+  <main id="settingsScreen" class="app-shell screen">
+    <header class="app-header">
+      <div class="header-left"><a class="icon-btn" href="https://dmnfang.github.io/unit-corner/#g3-u8" data-icon="house" aria-label="Unit Corner" title="Unit Corner"></a><h1 class="brand-name">3 Hints</h1></div>
+      <div class="header-actions"><button id="fs1" class="icon-btn" type="button" aria-label="Fullscreen" title="Fullscreen"></button></div>
+    </header>
+    <div id="settingsBody" class="pool-grid"></div>
+    <button id="startBtn" class="launch-btn" type="button">Start</button>
+  </main>
+
+  <main id="playScreen" class="app-shell screen" hidden>
+    <header class="app-header">
+      <div class="header-left"><h1 class="brand-name">3 Hints</h1></div>
+      <div class="header-actions">
+        <button id="nextBtn" class="header-btn header-btn--accent" type="button"><span data-icon="skip-forward"></span>Next</button>
+        <button id="gearBtn" class="icon-btn" type="button" data-icon="gear" aria-label="Settings" title="Settings"></button>
+        <button id="fs2" class="icon-btn" type="button" aria-label="Fullscreen" title="Fullscreen"></button>
+      </div>
+    </header>
+    <div class="play-main">
+      <section class="panel panel--card stage" id="stage"></section>
+      <section class="panel panel--card speech" id="speech"></section>
+    </div>
+  </main>
+  <script type="module" src="./hints.js?v=1"></script>
+</body>
+</html>
