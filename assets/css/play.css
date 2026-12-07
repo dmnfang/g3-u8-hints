@@ -1,5 +1,5 @@
 /* play.css: play screen for 3 Hints, Hot Seat and Zoom Out. Requires tokens.css + base.css + shell.css. */
-.play-main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 12px; --big: clamp(40px, 7.4vh, 72px); }
+.play-main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 12px; --big: clamp(44px, 8.4vh, 150px); }
 [data-game="g3-u8-zoomout"] .play-main { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
 
 /* left: the picture / question mark / zoomed picture */
@@ -22,6 +22,7 @@ h2.ask { margin: 0 0 clamp(14px, 3vh, 28px); font-family: var(--font-display); f
   background: var(--surface-card); border: 2px solid var(--stroke-default); border-radius: var(--r-lg); overflow: hidden; container-type: inline-size; }
 .hint-pic { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
 .hint-pic img { width: 100%; height: 100%; object-fit: contain; }
+.hint-text { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; max-width: 100%; }
 .hint-card.no-pic .hint-pic { display: none; }
 .hint-card.no-pic .hint-word { font-size: clamp(16px, calc(var(--k, 20) * 1cqw), 48px); white-space: nowrap; }
 .hint-word { max-width: 100%; font-family: var(--font-card); font-size: clamp(16px, 13cqw, 40px); line-height: 1.1; font-weight: 700; color: var(--text-primary); text-align: center; overflow-wrap: break-word; }   /* sized from the card width, so long words like vegetable fit */
@@ -29,7 +30,7 @@ h2.ask { margin: 0 0 clamp(14px, 3vh, 28px); font-family: var(--font-display); f
 /* 3 Hints: three rows, tapped open one at a time. Closed = "Hint 1"; open = picture on the left, the word big on the right */
 .hints { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); gap: 12px; }
 .hint { min-width: 0; min-height: 0; height: 100%; display: flex; align-items: center; justify-content: center; gap: 0.3em;
-  background: var(--accent-subtle); border: 2px solid var(--accent); border-radius: var(--r-lg); color: var(--accent-strong); font-family: var(--font-display); font-size: clamp(32px, 6vh, 56px); font-weight: 600; line-height: 1;
+  background: var(--accent-subtle); border: 2px solid var(--accent); border-radius: var(--r-lg); color: var(--accent-strong); font-family: var(--font-display); font-size: clamp(36px, 7.6vh, 120px); font-weight: 600; line-height: 1;
   transition: background 0.15s, border-color 0.15s, transform 0.15s; }
 .hint .hint-n { font-weight: 700; }
 .hint.on { padding: 0; background: none; border: none; pointer-events: none; animation: pop 0.3s ease; }
@@ -37,15 +38,20 @@ h2.ask { margin: 0 0 clamp(14px, 3vh, 28px); font-family: var(--font-display); f
 .hint.on .hint-card.no-pic { justify-content: center; }
 .hint.on .hint-pic { flex: 0 0 auto; width: auto; height: 100%; aspect-ratio: 1; }
 .hint.on .hint-card.no-pic .hint-word { text-align: center; }
-.hint.on .hint-word { text-align: left; font-size: clamp(32px, 6.4vh, 64px); }
+.hint.on .hint-text { align-items: flex-start; flex: 1; }
+.hint.on .hint-card.no-pic .hint-text { align-items: center; }
+.hint.on .hint-word { text-align: left; font-size: clamp(36px, 8.4vh, 140px); }
+.hint.on .hint-ja { font-size: clamp(20px, 4.2vh, 72px); }
 @media (hover: hover) { .hint:not(.on):hover { background: var(--surface-card); transform: translateY(-2px); } }
 .hint:not(.on):active { transform: scale(0.98); opacity: 1; }
 
-/* Hot Seat: all 6 hints in a 2 x 3 grid. Every card uses the same word size (set from the longest word), with the Japanese meaning underneath. */
-.hint-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 10px; container-type: inline-size; }
-.hint-grid .hint-card { gap: 2px; padding: 6px 10px; container-type: normal; border-width: 3px; }   /* cqw below is measured against the grid, so every card gets the same word size */
-.hint-grid .hint-card .hint-word { font-size: min(clamp(26px, 5.4vh, 48px), calc((50cqw - 40px) / var(--len, 6))); white-space: nowrap; }
+/* Hot Seat: all 6 hints in a 2 x 3 grid. One word size for every card, worked out from the grid's own width and height (so it grows on a big monitor and still fits a short window); the Japanese is a bit smaller underneath. */
+.hint-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 10px; container-type: size;
+  --w: max(16px, min(calc((100cqh - 20px) / 3 * 0.5), calc((50cqw - 36px) / var(--len, 6)))); }
+.hint-grid .hint-card { gap: 2px; padding: 6px 10px; container-type: normal; border-width: 3px; }
+.hint-grid .hint-card .hint-word { font-size: min(var(--w), calc((50cqw - 36px) / var(--hl, 1))); white-space: nowrap; }   /* only a long two-color hint like 'brown and yellow' shrinks to fit its own card */
 .hint-ja { max-width: 100%; font-family: var(--font-ui), 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif; font-size: clamp(16px, 3vh, 26px); font-weight: 700; line-height: 1.15; color: var(--text-muted); text-align: center; }
+.hint-grid .hint-ja { font-size: calc(var(--w) * 0.56); }
 .hint-grid .hint-card:first-child { border-color: var(--accent); }   /* the category */
 
 .answer { flex-shrink: 0; display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 0.15em 0.3em; margin-top: clamp(20px, 4vh, 36px);
@@ -53,13 +59,12 @@ h2.ask { margin: 0 0 clamp(14px, 3vh, 28px); font-family: var(--font-display); f
 .end { display: inline-flex; align-items: center; gap: 0.2em; flex-shrink: 0; }   /* keeps the period glued to the box */
 .dot { line-height: 1.2; }
 
-/* The box is sized from the answer line. The longest word is hidden in the same grid cell, so every box is the same width and the size never hints at the word. */
-.slot { display: inline-grid; place-items: center; flex-shrink: 0; min-width: 3.4em; height: 1.5em; padding: 0 0.55em 0.1em; line-height: 1;
+/* The box is sized from the answer line and hugs the word: the (hidden) word sits in the same grid cell as the ?, so the box is already the right width before the reveal and nothing jumps. */
+.slot { display: inline-grid; place-items: center; flex-shrink: 0; min-width: 1.9em; height: 1.5em; padding: 0 0.5em 0.1em; line-height: 1;
   border: 3px dashed var(--coral-500); border-radius: var(--r-md); background: var(--coral-50);
   font-family: var(--font-card); font-size: inherit; font-weight: 700; color: var(--coral-500); }
 .slot > span { grid-area: 1 / 1; }
 .slot .sw { visibility: hidden; }
-.slot .sz { visibility: hidden; height: 0; overflow: hidden; }   /* the longest word, so every box is the same width */
 .slot.on .sw { visibility: visible; }
 .slot.on .sq { visibility: hidden; }
 button.slot { cursor: pointer; transition: background 0.15s, border-color 0.15s, transform 0.15s; }

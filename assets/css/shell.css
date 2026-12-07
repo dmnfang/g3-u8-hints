@@ -33,3 +33,7 @@
 .setup-panel .pool-chip.active { background: var(--accent-subtle); }
 .screen > .launch-btn { height: 64px; border-radius: var(--r-md); font-family: var(--font-display); font-size: 32px; font-weight: 700; }
 @media (max-aspect-ratio: 1/1) { .pool-grid { grid-template-columns: 1fr; } .pool-chips { overflow: visible; } }
+
+/* a setting or two above the word panels (Japanese hints on/off) */
+.options-row { flex-shrink: 0; display: flex; align-items: center; gap: 16px; padding: 10px 20px; background: var(--surface-card); border: 2px solid var(--stroke-default); border-radius: var(--r-lg); }
+.options-row .settings-label { white-space: nowrap; }

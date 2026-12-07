@@ -9,19 +9,29 @@ import { newPool, poolHTML, bindPool, poolWords } from './assets/js/pool.js';
 import { makeDeck } from './assets/js/deck.js';
 
 const picked = newPool();       // which words can come up
-const S = { deck: null, word: null, hints: [], shown: new Set(), revealed: false, step: 0, sizer: '' };
+const S = { deck: null, word: null, hints: [], shown: new Set(), revealed: false, step: 0, ja: false };
 
 const $ = id => document.getElementById(id);
 const show = name => ['settings', 'play'].forEach(s => { $(`${s}Screen`).hidden = s !== name; });
 
 /* ---- Settings: just the words (Animals, Fruits, Vegetables); the order is always shuffled ---- */
 const syncStart = () => { $('startBtn').disabled = picked.size === 0; };
-function renderSettings() { $('settingsBody').innerHTML = poolHTML(picked); syncStart(); }
+function renderSettings() {
+  $('settingsBody').innerHTML = poolHTML(picked);
+  const opt = $('optionsRow');
+  if (opt) opt.innerHTML = `<div class="settings-label">Japanese hints</div><div class="toggle-group">` +
+    [[true, 'On'], [false, 'Off']].map(([v, t]) => `<button type="button" class="toggle-pill${S.ja === v ? ' active' : ''}" data-ja="${v}">${t}</button>`).join('') + `</div>`;
+  syncStart();
+}
+if ($('optionsRow')) $('optionsRow').addEventListener('click', e => {
+  const b = e.target.closest('[data-ja]');
+  if (b) { S.ja = b.dataset.ja === 'true'; renderSettings(); }
+});
 bindPool($('settingsBody'), picked, syncStart);
 
 /* ---- The answer line: It’s a ___.  (the box is the button that reveals the answer) ---- */
 function answerHTML(w) {
-  return `<div class="answer" id="answer"><span id="art">It’s a/an</span><span class="end"><button class="slot q" id="slot" type="button" aria-label="Show the answer"><span class="sq">?</span><span class="sw">${w.name}</span><span class="sz">${S.sizer}</span></button><span class="dot">.</span></span></div>`;
+  return `<div class="answer" id="answer"><span id="art">It’s a/an</span><span class="end"><button class="slot q" id="slot" type="button" aria-label="Show the answer"><span class="sq">?</span><span class="sw">${w.name}</span></button><span class="dot">.</span></span></div>`;
 }
 /* "a" or "an" would give away a vowel word, so the line reads "It’s a/an" until the answer is revealed. */
 function showArticle() { $('art').textContent = `It’s ${article(S.word)}`.trim(); fitAnswer(); }   // plural words (grapes) have no article
@@ -38,9 +48,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if
 
 /* ---- Round flow ------------------------------------------------------- */
 function startGame() {
-  const words = poolWords(picked);
-  S.deck = makeDeck(words, true);
-  S.sizer = words.reduce((m, w) => (w.name.length > m.length ? w.name : m), '');   // the answer box is as wide as the longest word that can come up
+  S.deck = makeDeck(poolWords(picked), true);
   sfx.play('launch');
   show('play');
   renderCard();
@@ -63,7 +71,7 @@ function showHint(k) {
   if (!row || S.shown.has(k)) return;
   S.shown.add(k);
   row.classList.add('on');
-  row.innerHTML = hintCardHTML(S.hints[k]);
+  row.innerHTML = hintCardHTML(S.hints[k], { ja: S.ja });
   sfx.play('tilePop');
 }
 function reveal() {

@@ -124,7 +124,7 @@ export function hintCardHTML(h, { ja = false } = {}) {
   const first = src || hintCandidates(key)[0];
   const img = none ? '' : `<img src="${first}" alt="" draggable="false" data-key="${key}" data-n="${Math.max(0, hintCandidates(key).indexOf(first))}" onerror="window.__wtHintFallback(this)">`;
   const k = Math.min(30, 78 / (0.64 * h.length)).toFixed(1);   // word-only cards: the longer the word, the smaller it is set, so it always fits on one line
-  return `<span class="hint-card${none ? ' no-pic' : ''}"><span class="hint-pic">${img}</span><span class="hint-word" style="--k:${k}">${h}</span>${ja ? `<span class="hint-ja">${hintJa(h)}</span>` : ''}</span>`;
+  return `<span class="hint-card${none ? ' no-pic' : ''}"><span class="hint-pic">${img}</span><span class="hint-text"><span class="hint-word" style="--k:${k}; --hl:${(h.length * 0.64).toFixed(2)}">${h}</span>${ja ? `<span class="hint-ja">${hintJa(h)}</span>` : ''}</span></span>`;
 }
 export function preloadHintImages() {
   if (!HINT_PICTURES) return;
